@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Sweety ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #ff6aa2, #b30059);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    color: white;
+}
+
+.container {
+    text-align: center;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 42px;
+}
+
+button {
+    font-size: 22px;
+    padding: 12px 35px;
+    margin: 15px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background: white;
+    color: #b30059;
+    font-weight: bold;
+}
+
+#noBtn {
+    background: white;
+    color: #b30059;
+    position: absolute;
+}
+
+.hidden {
+    display: none;
+}
+
+/* 💖 Glowing Name */
+.glow {
+    font-size: 70px;
+    font-weight: bold;
+    animation: glow 1.5s infinite alternate, pulse 2s infinite;
+}
+
+@keyframes glow {
+    from {
+        text-shadow:
+        0 0 10px #fff,
+        0 0 30px #ff99cc,
+        0 0 60px #ff3385;
+    }
+    to {
+        text-shadow:
+        0 0 20px #fff,
+        0 0 60px #ffb3d9,
+        0 0 120px #ff1f6d;
+    }
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.08); }
+}
+
+/* 💌 Message */
+.message {
+    font-size: 26px;
+    margin-top: 20px;
+    animation: fade 2s forwards;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 💖 Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 24px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    to { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 💘 First Screen -->
+<div class="container" id="main">
+    <h1><span id="nameTop"></span> 💖<br>Will you be my Valentine?</h1>
+    <button id="yesBtn">Yes 😍</button>
+    <button id="noBtn">No 🙈</button>
+</div>
+
+<!-- 💎 Final Screen -->
+<div class="container hidden" id="final">
+    <div class="glow" id="nameGlow"></div>
+    <div class="message" id="loveMsg"></div>
+</div>
+
+<script>
+/* 💖 CUSTOM DETAILS 💖 */
+const GIRL_NAME = "Sweety";
+const LOVE_MESSAGE = `
+I love you so much bebo ❤️<br>
+bahut mehnat karke ye code bnaya hai
+`;
+
+/* Elements */
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const main = document.getElementById("main");
+const final = document.getElementById("final");
+
+/* Inject Name & Message */
+document.getElementById("nameTop").innerText = GIRL_NAME;
+document.getElementById("nameGlow").innerText = GIRL_NAME + " 💘";
+document.getElementById("loveMsg").innerHTML = LOVE_MESSAGE;
+
+/* No Button Drama 😈 */
+const noTexts = [
+    "Nice try 😏",
+    "Dil maan jao ❤️",
+    "Option hi nahi hai 🙈",
+    "Already mine 💘",
+    "Escape impossible 😈"
+];
+
+let i = 0;
+function moveNo() {
+    noBtn.innerText = noTexts[i++ % noTexts.length];
+    noBtn.style.left = Math.random() * (innerWidth - 140) + "px";
+    noBtn.style.top = Math.random() * (innerHeight - 80) + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+/* YES = MAGIC 💖 */
+yesBtn.addEventListener("click", () => {
+    main.classList.add("hidden");
+    final.classList.remove("hidden");
+    hearts();
+});
+
+/* Floating Hearts */
+function hearts() {
+    setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "💖";
+        h.style.left = Math.random() * innerWidth + "px";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+    }, 250);
+}
+</script>
+
+</body>
+</html>
